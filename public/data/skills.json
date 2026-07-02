@@ -1,0 +1,28 @@
+{
+  "skills": [
+    {
+      "id": "1",
+      "name": "Pensamiento Crítico",
+      "color": "purple",
+      "subskills": [{ "id": "1", "name": "Análisis de Argumentos" }, { "id": "2", "name": "Evaluación de Evidencia" }]
+    },
+    {
+      "id": "2",
+      "name": "Comunicación Efectiva",
+      "color": "cyan",
+      "subskills": [{ "id": "3", "name": "Comunicación Escrita" }, { "id": "4", "name": "Comunicación Oral" }]
+    },
+    {
+      "id": "3",
+      "name": "Resolución de Problemas",
+      "color": "pink",
+      "subskills": [{ "id": "5", "name": "Definición de Problemas" }]
+    },
+    {
+      "id": "4",
+      "name": "Creatividad",
+      "color": "amber",
+      "subskills": [{ "id": "6", "name": "Pensamiento Divergente" }]
+    }
+  ]
+}

@@ -1,315 +1,166 @@
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { DashboardShell } from "@/components/dashboard/dashboard-shell"
+import { DashboardHeader } from "@/components/dashboard/dashboard-header"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import {
-  CalendarDays,
-  BookOpen,
-  Users,
-  FileText,
-  Plus,
-  BarChart,
-  Clock,
-  Atom,
-  CuboidIcon as Cube,
-  Network,
-  Sparkles,
-} from "lucide-react"
-import { DashboardHeader } from "@/components/dashboard-header"
-import { DashboardShell } from "@/components/dashboard-shell"
-import { FloatingCalendar } from "@/components/floating-calendar"
+import { Overview } from "@/components/dashboard/overview"
+import { RecentActivity } from "@/components/dashboard/recent-activity"
+import { CalendarView } from "@/components/dashboard/calendar-view"
 
 export default function DashboardPage() {
-  // Mock data for today's schedule
-  const todaysSchedule = [
-    {
-      id: 1,
-      title: "Quantum Physics 101",
-      time: "09:00 - 10:30",
-      location: "Virtual Room A",
-      type: "class",
-      color: "cyan",
-    },
-    {
-      id: 2,
-      title: "Space Exploration",
-      time: "11:00 - 12:30",
-      location: "Lab 42",
-      type: "class",
-      color: "purple",
-    },
-    {
-      id: 3,
-      title: "AI Ethics Quiz",
-      time: "14:00 - 15:00",
-      location: "Virtual Room C",
-      type: "test",
-      color: "pink",
-    },
-    {
-      id: 4,
-      title: "Office Hours",
-      time: "16:00 - 17:30",
-      location: "Office 101",
-      type: "meeting",
-      color: "amber",
-    },
-  ]
-
-  // Mock data for upcoming deadlines
-  const upcomingDeadlines = [
-    {
-      id: 1,
-      title: "Quantum Physics Assignment",
-      dueDate: "Tomorrow",
-      course: "Quantum Physics 101",
-      submissions: 18,
-      totalStudents: 24,
-    },
-    {
-      id: 2,
-      title: "Space Exploration Project",
-      dueDate: "In 3 days",
-      course: "Space Exploration",
-      submissions: 12,
-      totalStudents: 20,
-    },
-    {
-      id: 3,
-      title: "AI Ethics Final Paper",
-      dueDate: "In 1 week",
-      course: "AI Ethics",
-      submissions: 5,
-      totalStudents: 22,
-    },
-  ]
-
   return (
-    <>
-      <DashboardHeader heading="Dashboard" text="Bienvenido a Qoredx, tu plataforma de aprendizaje adaptativo" />
-      <DashboardShell>
-        <div className="grid gap-4 md:gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <Tabs defaultValue="today" className="space-y-4">
-              <div className="flex items-center justify-between">
-                <TabsList className="bg-black/20 border border-purple-900/50">
-                  <TabsTrigger
-                    value="today"
-                    className="data-[state=active]:bg-purple-900/20 data-[state=active]:text-purple-300"
-                  >
-                    Hoy
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="week"
-                    className="data-[state=active]:bg-purple-900/20 data-[state=active]:text-purple-300"
-                  >
-                    Esta Semana
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="month"
-                    className="data-[state=active]:bg-purple-900/20 data-[state=active]:text-purple-300"
-                  >
-                    Este Mes
-                  </TabsTrigger>
-                </TabsList>
-                <FloatingCalendar />
-              </div>
-              <TabsContent value="today" className="space-y-4">
-                <Card className="border-purple-900/50 bg-black/50 backdrop-blur-sm shadow-[0_0_15px_rgba(139,92,246,0.1)]">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-xl text-purple-300 flex items-center">
-                      <Clock className="mr-2 h-5 w-5 text-purple-400" />
-                      Horario de Hoy
-                    </CardTitle>
-                    <CardDescription>
-                      {new Date().toLocaleDateString("es-ES", {
-                        weekday: "long",
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      {todaysSchedule.map((item) => (
-                        <div
-                          key={item.id}
-                          className={`flex justify-between items-center p-3 border-l-2 rounded bg-${item.color}-950/20 border-${item.color}-500`}
-                        >
-                          <div className="flex items-center space-x-3">
-                            {item.type === "class" && <BookOpen className={`h-5 w-5 text-${item.color}-400`} />}
-                            {item.type === "test" && <FileText className={`h-5 w-5 text-${item.color}-400`} />}
-                            {item.type === "meeting" && <Users className={`h-5 w-5 text-${item.color}-400`} />}
-                            <div>
-                              <div className="font-medium">{item.title}</div>
-                              <div className="text-sm text-muted-foreground">{item.location}</div>
-                            </div>
-                          </div>
-                          <div className={`text-sm font-medium text-${item.color}-400`}>{item.time}</div>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="border-cyan-900/50 bg-black/50 backdrop-blur-sm shadow-[0_0_15px_rgba(34,211,238,0.1)]">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-xl text-cyan-300 flex items-center">
-                      <FileText className="mr-2 h-5 w-5 text-cyan-400" />
-                      Próximas Entregas
-                    </CardTitle>
-                    <CardDescription>Seguimiento de entregas y plazos</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      {upcomingDeadlines.map((item) => (
-                        <div key={item.id} className="p-3 border border-cyan-900/30 rounded bg-cyan-950/10">
-                          <div className="flex justify-between items-center mb-2">
-                            <div className="font-medium">{item.title}</div>
-                            <div className="text-sm text-cyan-400">{item.dueDate}</div>
-                          </div>
-                          <div className="text-sm text-muted-foreground mb-2">{item.course}</div>
-                          <div className="w-full bg-black/50 rounded-full h-2">
-                            <div
-                              className="bg-gradient-to-r from-cyan-500 to-cyan-300 h-2 rounded-full"
-                              style={{ width: `${(item.submissions / item.totalStudents) * 100}%` }}
-                            ></div>
-                          </div>
-                          <div className="text-xs text-right mt-1 text-muted-foreground">
-                            {item.submissions} de {item.totalStudents} entregas
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-              <TabsContent value="week" className="space-y-4">
-                <Card className="border-purple-900/50 bg-black/50 backdrop-blur-sm">
-                  <CardHeader>
-                    <CardTitle className="text-xl text-purple-300">Horario Semanal</CardTitle>
-                    <CardDescription>24 - 30 de Abril, 2025</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-center py-8 text-muted-foreground">
-                      <CalendarDays className="mx-auto h-12 w-12 text-purple-400 opacity-50 mb-2" />
-                      <p>La vista semanal del calendario se mostrará aquí</p>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="mt-4 border-purple-900/50 text-purple-300 hover:bg-purple-900/20"
-                      >
-                        Ver Calendario Completo
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-              <TabsContent value="month" className="space-y-4">
-                <Card className="border-purple-900/50 bg-black/50 backdrop-blur-sm">
-                  <CardHeader>
-                    <CardTitle className="text-xl text-purple-300">Vista Mensual</CardTitle>
-                    <CardDescription>Abril 2025</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-center py-8 text-muted-foreground">
-                      <CalendarDays className="mx-auto h-12 w-12 text-purple-400 opacity-50 mb-2" />
-                      <p>La vista mensual del calendario se mostrará aquí</p>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="mt-4 border-purple-900/50 text-purple-300 hover:bg-purple-900/20"
-                      >
-                        Ver Calendario Completo
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
-          </div>
-          <div className="space-y-4">
-            <Card className="border-pink-900/50 bg-black/50 backdrop-blur-sm shadow-[0_0_15px_rgba(236,72,153,0.1)]">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-xl text-pink-300 flex items-center">
-                  <BarChart className="mr-2 h-5 w-5 text-pink-400" />
-                  Estadísticas Rápidas
-                </CardTitle>
-                <CardDescription>Resumen de tu actividad docente</CardDescription>
+    <DashboardShell>
+      <DashboardHeader heading="Dashboard" text="Bienvenido a tu panel de control de Qoredx.">
+        <Button className="bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-700 hover:to-cyan-600 text-white">
+          Crear Nuevo
+        </Button>
+      </DashboardHeader>
+      <Tabs defaultValue="overview" className="space-y-4">
+        <TabsList className="bg-black/20 border border-purple-900/50">
+          <TabsTrigger value="overview" className="data-[state=active]:bg-purple-900/20">
+            Resumen
+          </TabsTrigger>
+          <TabsTrigger value="analytics" className="data-[state=active]:bg-purple-900/20">
+            Analíticas
+          </TabsTrigger>
+          <TabsTrigger value="calendar" className="data-[state=active]:bg-purple-900/20">
+            Calendario
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="overview" className="space-y-4">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <Card className="bg-black/50 backdrop-blur-sm border-purple-900/50">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Qlusters Activos</CardTitle>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  className="h-4 w-4 text-purple-500"
+                >
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 border border-pink-900/30 rounded bg-pink-950/10 flex flex-col items-center justify-center text-center">
-                    <Cube className="h-8 w-8 text-pink-500 mb-2" />
-                    <span className="text-xs text-muted-foreground">Qlusters Activos</span>
-                    <span className="text-2xl font-bold text-white">5</span>
-                  </div>
-                  <div className="p-4 border border-pink-900/30 rounded bg-pink-950/10 flex flex-col items-center justify-center text-center">
-                    <Atom className="h-8 w-8 text-pink-500 mb-2" />
-                    <span className="text-xs text-muted-foreground">Qerniums</span>
-                    <span className="text-2xl font-bold text-white">86</span>
-                  </div>
-                  <div className="p-4 border border-pink-900/30 rounded bg-pink-950/10 flex flex-col items-center justify-center text-center">
-                    <Users className="h-8 w-8 text-pink-500 mb-2" />
-                    <span className="text-xs text-muted-foreground">Estudiantes</span>
-                    <span className="text-2xl font-bold text-white">128</span>
-                  </div>
-                  <div className="p-4 border border-pink-900/30 rounded bg-pink-950/10 flex flex-col items-center justify-center text-center">
-                    <Network className="h-8 w-8 text-pink-500 mb-2" />
-                    <span className="text-xs text-muted-foreground">QorePlex</span>
-                    <span className="text-2xl font-bold text-white">3</span>
-                  </div>
-                </div>
+                <div className="text-2xl font-bold text-purple-400">12</div>
+                <p className="text-xs text-muted-foreground">+2 desde el mes pasado</p>
               </CardContent>
             </Card>
-            <Card className="border-purple-900/50 bg-black/50 backdrop-blur-sm shadow-[0_0_15px_rgba(139,92,246,0.1)]">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-xl text-purple-300">Acciones Rápidas</CardTitle>
+            <Card className="bg-black/50 backdrop-blur-sm border-purple-900/50">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Qerniums Publicados</CardTitle>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  className="h-4 w-4 text-cyan-500"
+                >
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
               </CardHeader>
               <CardContent>
-                <div className="space-y-2">
-                  <Link href="/dashboard/add-content">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full justify-start border-purple-900/50 text-purple-300 hover:bg-purple-900/20"
-                    >
-                      <Plus className="mr-2 h-4 w-4" /> Añadir Nuevo Contenido
-                    </Button>
-                  </Link>
-                  <Link href="/dashboard/qerniums">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full justify-start border-cyan-900/50 text-cyan-300 hover:bg-cyan-900/20"
-                    >
-                      <Atom className="mr-2 h-4 w-4" /> Crear Nuevo Qernium
-                    </Button>
-                  </Link>
-                  <Link href="/dashboard/classroom">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full justify-start border-pink-900/50 text-pink-300 hover:bg-pink-900/20"
-                    >
-                      <Users className="mr-2 h-4 w-4" /> Gestionar Estudiantes
-                    </Button>
-                  </Link>
-                  <Link href="/dashboard/skills">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full justify-start border-yellow-900/50 text-yellow-300 hover:bg-yellow-900/20"
-                    >
-                      <Sparkles className="mr-2 h-4 w-4" /> Gestor de Habilidades
-                    </Button>
-                  </Link>
-                </div>
+                <div className="text-2xl font-bold text-cyan-400">48</div>
+                <p className="text-xs text-muted-foreground">+8 desde el mes pasado</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-black/50 backdrop-blur-sm border-purple-900/50">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Estudiantes Activos</CardTitle>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  className="h-4 w-4 text-pink-500"
+                >
+                  <rect width="20" height="14" x="2" y="5" rx="2" />
+                  <path d="M2 10h20" />
+                </svg>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-pink-400">120</div>
+                <p className="text-xs text-muted-foreground">+15 desde el mes pasado</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-black/50 backdrop-blur-sm border-purple-900/50">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Tasa de Finalización</CardTitle>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  className="h-4 w-4 text-green-500"
+                >
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-green-400">78%</div>
+                <p className="text-xs text-muted-foreground">+5% desde el mes pasado</p>
               </CardContent>
             </Card>
           </div>
-        </div>
-      </DashboardShell>
-    </>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+            <Card className="col-span-4 bg-black/50 backdrop-blur-sm border-purple-900/50">
+              <CardHeader>
+                <CardTitle>Actividad Reciente</CardTitle>
+                <CardDescription>Últimas interacciones de estudiantes con tus Qerniums.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <RecentActivity />
+              </CardContent>
+            </Card>
+            <Card className="col-span-3 bg-black/50 backdrop-blur-sm border-purple-900/50">
+              <CardHeader>
+                <CardTitle>Resumen de Rendimiento</CardTitle>
+                <CardDescription>Rendimiento de estudiantes en los últimos 30 días.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Overview />
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+        <TabsContent value="analytics" className="space-y-4">
+          <Card className="bg-black/50 backdrop-blur-sm border-purple-900/50">
+            <CardHeader>
+              <CardTitle>Analíticas</CardTitle>
+              <CardDescription>Análisis detallado del rendimiento de tus Qlusters y Qerniums.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">Contenido de analíticas en desarrollo.</p>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="calendar" className="space-y-4">
+          <Card className="bg-black/50 backdrop-blur-sm border-purple-900/50">
+            <CardHeader>
+              <CardTitle>Calendario</CardTitle>
+              <CardDescription>Gestiona tus eventos y programación.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <CalendarView />
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </DashboardShell>
   )
 }

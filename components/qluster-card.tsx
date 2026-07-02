@@ -5,22 +5,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import Link from "next/link"
 import Image from "next/image"
 import { Progress } from "@/components/ui/progress"
+import type { Qluster } from "@/lib/services/data-service"
 
 interface QlusterCardProps {
-  qluster: {
-    id: string | number
-    title: string
-    description: string
-    startDate: string
-    endDate: string
-    classes: string[]
-    students: number
-    qerniums: number
-    progress: number
-    status: "draft" | "scheduled" | "active"
-    color: "purple" | "cyan" | "pink"
-    coverImage?: string | null
-  }
+  qluster: Qluster
 }
 
 export function QlusterCard({ qluster }: QlusterCardProps) {
@@ -174,7 +162,7 @@ export function QlusterCard({ qluster }: QlusterCardProps) {
               )}
             </div>
             <Link href={`/dashboard/qlusters/${qluster.id}`}>
-              <Button size="sm" className={`bg-${qluster.color}-600 hover:bg-${qluster.color}-700 text-white`}>
+              <Button size="sm" className="bg-purple-600 hover:bg-purple-700 text-white">
                 Gestionar
               </Button>
             </Link>

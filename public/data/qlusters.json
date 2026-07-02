@@ -1,0 +1,60 @@
+{
+  "qlusters": [
+    {
+      "id": 1,
+      "title": "Fundamentos de Física Cuántica",
+      "description": "Un qluster introductorio a los principios de la física cuántica y sus aplicaciones.",
+      "startDate": "2025-05-01",
+      "endDate": "2025-08-15",
+      "classes": ["QP101-A", "QP101-B"],
+      "students": 42,
+      "qerniums": 8,
+      "progress": 0,
+      "status": "scheduled",
+      "color": "purple",
+      "coverImage": "/abstract-geometric-pattern.png"
+    },
+    {
+      "id": 2,
+      "title": "Exploración Espacial Avanzada",
+      "description": "Técnicas y teorías modernas para la exploración del espacio profundo.",
+      "startDate": "2025-04-15",
+      "endDate": "2025-07-30",
+      "classes": ["SE200-A"],
+      "students": 28,
+      "qerniums": 6,
+      "progress": 15,
+      "status": "active",
+      "color": "cyan",
+      "coverImage": "/abstract-color-run.png"
+    },
+    {
+      "id": 3,
+      "title": "Ética en Inteligencia Artificial",
+      "description": "Análisis de las implicaciones éticas del desarrollo y uso de la IA.",
+      "startDate": "2025-03-10",
+      "endDate": "2025-06-25",
+      "classes": ["AIE300-A", "AIE300-B", "AIE300-C"],
+      "students": 64,
+      "qerniums": 10,
+      "progress": 40,
+      "status": "active",
+      "color": "pink",
+      "coverImage": "/abstract-em.png"
+    },
+    {
+      "id": 4,
+      "title": "Programación Cuántica",
+      "description": "Introducción a los algoritmos y lenguajes de programación para computadoras cuánticas.",
+      "startDate": "2025-06-01",
+      "endDate": "2025-09-15",
+      "classes": [],
+      "students": 0,
+      "qerniums": 12,
+      "progress": 0,
+      "status": "draft",
+      "color": "purple",
+      "coverImage": "/abstract-geometric-gold.png"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -22,11 +22,13 @@ import {
   FileText,
   Video,
   BookOpen,
+  LinkIcon,
+  ExternalLink,
 } from "lucide-react"
 import { useToast } from "@/components/ui/use-toast"
 
 // Tipos para el contenido
-export type ContentType = "document" | "video" | "quiz" | "assignment"
+export type ContentType = "document" | "video" | "quiz" | "assignment" | "link"
 
 export type QuizOption = {
   id: string
@@ -75,7 +77,15 @@ export type AssignmentContent = {
   attachments?: { name: string; url: string; type: string }[]
 }
 
-export type QerniumContent = DocumentContent | VideoContent | QuizContent | AssignmentContent
+export type LinkContent = {
+  type: "link"
+  title: string
+  description: string
+  url: string
+  externalPlatform?: string
+}
+
+export type QerniumContent = DocumentContent | VideoContent | QuizContent | AssignmentContent | LinkContent
 
 export type QerniumSkill = {
   id: string
@@ -97,6 +107,15 @@ export type QerniumData = {
   skills: QerniumSkill[]
   creatorId: string
   creatorName: string
+  metadata?: {
+    completed: boolean
+    completedAt?: string
+    progress?: number
+    score?: number
+    timeSpent?: number
+    scrollPosition?: number
+    validatedBy?: string
+  }
 }
 
 interface QerniumViewerProps {
@@ -119,9 +138,15 @@ export default function QerniumViewer({
   const { toast } = useToast()
   const [activeTab, setActiveTab] = useState<string>("content")
   const [quizResponses, setQuizResponses] = useState<Record<string, any>>({})
-  const [progress, setProgress] = useState(0)
-  const [timeSpent, setTimeSpent] = useState(0)
+  const [progress, setProgress] = useState(qernium.metadata?.progress || 0)
+  const [timeSpent, setTimeSpent] = useState(qernium.metadata?.timeSpent || 0)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isCompleted, setIsCompleted] = useState(qernium.metadata?.completed || false)
+  const contentRef = useRef<HTMLDivElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [linkClicked, setLinkClicked] = useState(false)
+  const [videoWatched, setVideoWatched] = useState(false)
+  const [scrolledToBottom, setScrolledToBottom] = useState(false)
 
   // Inicializar respuestas para quiz
   useEffect(() => {
@@ -136,12 +161,67 @@ export default function QerniumViewer({
 
   // Temporizador para seguimiento de tiempo
   useEffect(() => {
+    if (isCompleted) return
+
     const timer = setInterval(() => {
       setTimeSpent((prev) => prev + 1)
     }, 1000)
 
     return () => clearInterval(timer)
-  }, [])
+  }, [isCompleted])
+
+  // Detectar scroll para contenido tipo documento
+  useEffect(() => {
+    if (qernium.content.type !== "document" || isCompleted) return
+
+    const handleScroll = () => {
+      if (!contentRef.current) return
+
+      const { scrollTop, scrollHeight, clientHeight } = contentRef.current
+      const scrollPercentage = (scrollTop / (scrollHeight - clientHeight)) * 100
+
+      // Consideramos que ha llegado al final si ha scrolleado al menos el 90%
+      if (scrollPercentage > 90) {
+        setScrolledToBottom(true)
+        setProgress(100)
+      } else {
+        setProgress(Math.round(scrollPercentage))
+      }
+    }
+
+    const contentElement = contentRef.current
+    if (contentElement) {
+      contentElement.addEventListener("scroll", handleScroll)
+      return () => contentElement.removeEventListener("scroll", handleScroll)
+    }
+  }, [qernium.content.type, isCompleted])
+
+  // Detectar finalización de video
+  useEffect(() => {
+    if (qernium.content.type !== "video" || isCompleted) return
+
+    const handleVideoEnd = () => {
+      setVideoWatched(true)
+      setProgress(100)
+    }
+
+    const handleTimeUpdate = () => {
+      if (!videoRef.current) return
+
+      const percentage = (videoRef.current.currentTime / videoRef.current.duration) * 100
+      setProgress(Math.round(percentage))
+    }
+
+    const videoElement = videoRef.current
+    if (videoElement) {
+      videoElement.addEventListener("ended", handleVideoEnd)
+      videoElement.addEventListener("timeupdate", handleTimeUpdate)
+      return () => {
+        videoElement.removeEventListener("ended", handleVideoEnd)
+        videoElement.removeEventListener("timeupdate", handleTimeUpdate)
+      }
+    }
+  }, [qernium.content.type, isCompleted])
 
   // Función para obtener el nombre del nivel de Bloom en español
   const getBloomLevelName = (level: string) => {
@@ -200,13 +280,49 @@ export default function QerniumViewer({
     }
   }
 
+  // Manejar clic en enlace externo
+  const handleLinkClick = () => {
+    if (qernium.content.type === "link") {
+      setLinkClicked(true)
+      setProgress(100)
+
+      // Opcional: completar automáticamente después de hacer clic en el enlace
+      if (!viewOnly && userRole === "qorexplorer") {
+        setTimeout(() => {
+          handleSubmit()
+        }, 1000)
+      }
+    }
+  }
+
+  // Verificar si el qernium puede ser completado automáticamente
+  const canAutoComplete = () => {
+    if (qernium.content.type === "document") {
+      return scrolledToBottom && timeSpent >= Math.min(60, qernium.estimatedTime * 0.3)
+    }
+    if (qernium.content.type === "video") {
+      return videoWatched
+    }
+    if (qernium.content.type === "link") {
+      return linkClicked
+    }
+    return false
+  }
+
   // Manejar envío de respuestas
   const handleSubmit = () => {
     setIsSubmitting(true)
 
+    // Verificar si el qernium puede ser completado automáticamente
+    const autoCompletable = canAutoComplete()
+
+    // Para tipos que requieren validación del QoreMaster
+    const requiresValidation = ["quiz", "assignment"].includes(qernium.content.type)
+
     // Simular envío
     setTimeout(() => {
       // Calcular puntuación para quiz
+      let score = 0
       if (qernium.content.type === "quiz") {
         let correctAnswers = 0
         let totalPoints = 0
@@ -235,35 +351,50 @@ export default function QerniumViewer({
           // Para preguntas de texto, se necesitaría evaluación manual o NLP
         })
 
-        const score = Math.round((correctAnswers / totalPoints) * 100)
+        score = Math.round((correctAnswers / totalPoints) * 100)
+      }
 
-        toast({
-          title: "Respuestas enviadas",
-          description: `Tu puntuación: ${score}%. ${score >= qernium.content.passingScore ? "¡Has aprobado!" : "Necesitas mejorar."}`,
-        })
+      // Determinar si el qernium está completado
+      const completed = autoCompletable && !requiresValidation
 
-        if (onComplete) {
-          onComplete({
-            qerniumId: qernium.id,
-            responses: quizResponses,
-            score,
-            timeSpent,
-            completed: true,
-          })
-        }
-      } else {
-        toast({
-          title: "Contenido completado",
-          description: "Has completado este Qernium exitosamente.",
-        })
+      // Mensaje según el tipo y estado
+      let toastMessage = ""
+      if (requiresValidation) {
+        toastMessage = `Tus respuestas han sido enviadas y están pendientes de revisión por un QoreMaster.`
+      } else if (completed) {
+        toastMessage = `¡Has completado este Qernium exitosamente!`
+      } else if (qernium.content.type === "document") {
+        toastMessage = `Continúa leyendo hasta el final para completar este Qernium.`
+      } else if (qernium.content.type === "video") {
+        toastMessage = `Mira el video completo para completar este Qernium.`
+      } else if (qernium.content.type === "link") {
+        toastMessage = `Haz clic en el enlace para completar este Qernium.`
+      }
 
-        if (onComplete) {
-          onComplete({
-            qerniumId: qernium.id,
-            timeSpent,
-            completed: true,
-          })
-        }
+      toast({
+        title: requiresValidation ? "Respuestas enviadas" : completed ? "Qernium completado" : "Progreso guardado",
+        description: toastMessage,
+      })
+
+      // Actualizar estado local
+      setIsCompleted(completed)
+
+      // Preparar datos de respuesta
+      const responseData = {
+        qerniumId: qernium.id,
+        responses: qernium.content.type === "quiz" ? quizResponses : undefined,
+        score: qernium.content.type === "quiz" ? score : undefined,
+        timeSpent,
+        completed,
+        progress,
+        scrollPosition: contentRef.current?.scrollTop,
+        linkClicked: qernium.content.type === "link" ? linkClicked : undefined,
+        videoWatched: qernium.content.type === "video" ? videoWatched : undefined,
+      }
+
+      // Llamar al callback si existe
+      if (onComplete) {
+        onComplete(responseData)
       }
 
       setIsSubmitting(false)
@@ -317,6 +448,18 @@ export default function QerniumViewer({
                 <BookOpen className="h-3 w-3" /> Tarea
               </Badge>
             )}
+
+            {qernium.content.type === "link" && (
+              <Badge variant="outline" className="border-blue-900/50 text-blue-300 flex items-center gap-1">
+                <LinkIcon className="h-3 w-3" /> Enlace
+              </Badge>
+            )}
+
+            {qernium.metadata?.completed && (
+              <Badge className="bg-green-900/30 text-green-300 flex items-center gap-1">
+                <CheckCircle className="h-3 w-3" /> Completado
+              </Badge>
+            )}
           </div>
         </div>
 
@@ -326,13 +469,11 @@ export default function QerniumViewer({
               <Clock className="h-4 w-4" /> Tiempo: {formatTime(timeSpent)}
             </div>
 
-            {qernium.content.type === "quiz" && (
-              <div className="flex items-center gap-2">
-                <div className="text-sm text-muted-foreground">Progreso:</div>
-                <Progress value={progress} className="w-24 h-2" />
-                <span className="text-sm text-muted-foreground">{progress}%</span>
-              </div>
-            )}
+            <div className="flex items-center gap-2">
+              <div className="text-sm text-muted-foreground">Progreso:</div>
+              <Progress value={progress} className="w-24 h-2" />
+              <span className="text-sm text-muted-foreground">{progress}%</span>
+            </div>
           </div>
         )}
       </div>
@@ -370,7 +511,10 @@ export default function QerniumViewer({
               {qernium.content.type === "document" && (
                 <div className="space-y-4">
                   <h2 className="text-xl font-semibold text-purple-300">{qernium.content.title}</h2>
-                  <div className="prose prose-invert max-w-none">
+                  <div
+                    ref={contentRef}
+                    className="prose prose-invert max-w-none max-h-[60vh] overflow-y-auto pr-4 custom-scrollbar"
+                  >
                     <div dangerouslySetInnerHTML={{ __html: qernium.content.content }} />
                   </div>
 
@@ -408,34 +552,32 @@ export default function QerniumViewer({
                   <h2 className="text-xl font-semibold text-pink-300">{qernium.content.title}</h2>
 
                   <div className="relative aspect-video rounded-md overflow-hidden border border-pink-900/50">
-                    {/* Placeholder para el video */}
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                      <Button size="lg" className="rounded-full w-16 h-16 bg-pink-600/80 hover:bg-pink-600 text-white">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <polygon points="5 3 19 12 5 21 5 3" />
-                        </svg>
-                        <span className="sr-only">Reproducir video</span>
-                      </Button>
-                    </div>
-                    <div className="absolute bottom-4 right-4 bg-black/70 px-2 py-1 rounded text-xs text-white">
-                      {qernium.content.duration}
-                    </div>
+                    {/* Video real (si es una URL de video directa) o iframe para YouTube/Vimeo */}
+                    {qernium.content.videoUrl.includes("youtube.com") ||
+                    qernium.content.videoUrl.includes("youtu.be") ? (
+                      <iframe
+                        src={qernium.content.videoUrl.replace("watch?v=", "embed/")}
+                        className="absolute inset-0 w-full h-full"
+                        allowFullScreen
+                        title={qernium.content.title}
+                      ></iframe>
+                    ) : (
+                      <video
+                        ref={videoRef}
+                        src={qernium.content.videoUrl}
+                        controls
+                        className="absolute inset-0 w-full h-full bg-black"
+                        poster="/placeholder-video-thumbnail.jpg"
+                      >
+                        Tu navegador no soporta el elemento de video.
+                      </video>
+                    )}
                   </div>
 
                   {qernium.content.transcript && (
                     <div className="space-y-2 mt-4">
                       <h3 className="text-lg font-medium text-pink-300">Transcripción</h3>
-                      <div className="p-4 border border-pink-900/50 rounded-md bg-pink-950/10 max-h-60 overflow-y-auto">
+                      <div className="p-4 border border-pink-900/50 rounded-md bg-pink-950/10 max-h-60 overflow-y-auto custom-scrollbar">
                         <p className="text-sm whitespace-pre-line">{qernium.content.transcript}</p>
                       </div>
                     </div>
@@ -477,7 +619,7 @@ export default function QerniumViewer({
                               <RadioGroup
                                 value={quizResponses[question.id] || ""}
                                 onValueChange={(value) => handleQuizResponseChange(question.id, value)}
-                                disabled={viewOnly}
+                                disabled={viewOnly || isCompleted}
                               >
                                 {question.options.map((option) => (
                                   <div key={option.id} className="flex items-center space-x-2 py-1">
@@ -516,7 +658,7 @@ export default function QerniumViewer({
                                           )
                                         }
                                       }}
-                                      disabled={viewOnly}
+                                      disabled={viewOnly || isCompleted}
                                       className="border-amber-500 text-amber-500"
                                     />
                                     <Label htmlFor={`q${question.id}-opt${option.id}`}>
@@ -536,7 +678,7 @@ export default function QerniumViewer({
                                 placeholder="Escribe tu respuesta aquí..."
                                 value={quizResponses[question.id] || ""}
                                 onChange={(e) => handleQuizResponseChange(question.id, e.target.value)}
-                                disabled={viewOnly}
+                                disabled={viewOnly || isCompleted}
                                 className="min-h-[100px] border-amber-900/50 bg-black/50 focus-visible:ring-amber-500"
                               />
                             )}
@@ -594,7 +736,7 @@ export default function QerniumViewer({
                     </div>
                   )}
 
-                  {!viewOnly && (
+                  {!viewOnly && !isCompleted && (
                     <div className="space-y-4 mt-6 pt-4 border-t border-green-900/50">
                       <h3 className="text-lg font-medium text-green-300">Tu respuesta</h3>
                       <Textarea
@@ -612,6 +754,42 @@ export default function QerniumViewer({
                       </div>
                     </div>
                   )}
+                </div>
+              )}
+
+              {/* Contenido tipo Enlace */}
+              {qernium.content.type === "link" && (
+                <div className="space-y-4">
+                  <h2 className="text-xl font-semibold text-blue-300">{qernium.content.title}</h2>
+                  <p className="text-muted-foreground">{qernium.content.description}</p>
+
+                  <div className="p-6 border border-blue-900/50 rounded-md bg-blue-950/10 flex flex-col items-center justify-center">
+                    <div className="text-center mb-4">
+                      <p className="text-muted-foreground mb-2">
+                        Este contenido te llevará a un recurso externo. Haz clic en el botón para acceder.
+                      </p>
+                      {qernium.content.externalPlatform && (
+                        <Badge variant="outline" className="border-blue-900/50 text-blue-300">
+                          Plataforma: {qernium.content.externalPlatform}
+                        </Badge>
+                      )}
+                    </div>
+
+                    <Button
+                      onClick={handleLinkClick}
+                      className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600"
+                      disabled={isCompleted || viewOnly}
+                    >
+                      <ExternalLink className="mr-2 h-4 w-4" />
+                      Acceder al recurso externo
+                    </Button>
+
+                    {linkClicked && (
+                      <p className="text-sm text-green-300 mt-4 flex items-center">
+                        <CheckCircle className="h-4 w-4 mr-1" /> Has accedido al recurso
+                      </p>
+                    )}
+                  </div>
                 </div>
               )}
             </CardContent>
@@ -632,7 +810,7 @@ export default function QerniumViewer({
             )}
 
             <div className="flex gap-2">
-              {!viewOnly && (
+              {!viewOnly && !isCompleted && (
                 <Button
                   onClick={handleSubmit}
                   disabled={isSubmitting}
@@ -645,7 +823,8 @@ export default function QerniumViewer({
                     </>
                   ) : (
                     <>
-                      <CheckCircle className="mr-2 h-4 w-4" /> Completar
+                      <CheckCircle className="mr-2 h-4 w-4" />
+                      {["quiz", "assignment"].includes(qernium.content.type) ? "Enviar respuestas" : "Completar"}
                     </>
                   )}
                 </Button>
@@ -777,11 +956,7 @@ export default function QerniumViewer({
                   <div className="p-4 border border-purple-900/50 rounded-md bg-purple-950/10 space-y-2">
                     <h3 className="text-sm font-medium text-purple-300">Tasa de Finalización</h3>
                     <div className="text-3xl font-bold">78%</div>
-                    <Progress
-                      value={78}
-                      className="h-2 bg-black/50"
-                      indicatorClassName="bg-gradient-to-r from-purple-500 to-purple-300"
-                    />
+                    <Progress value={78} className="h-2 bg-black/50" />
                   </div>
 
                   <div className="p-4 border border-purple-900/50 rounded-md bg-purple-950/10 space-y-2">
@@ -793,11 +968,7 @@ export default function QerniumViewer({
                   <div className="p-4 border border-purple-900/50 rounded-md bg-purple-950/10 space-y-2">
                     <h3 className="text-sm font-medium text-purple-300">Puntuación Promedio</h3>
                     <div className="text-3xl font-bold">85%</div>
-                    <Progress
-                      value={85}
-                      className="h-2 bg-black/50"
-                      indicatorClassName="bg-gradient-to-r from-green-500 to-green-300"
-                    />
+                    <Progress value={85} className="h-2 bg-black/50" />
                   </div>
 
                   <div className="p-4 border border-purple-900/50 rounded-md bg-purple-950/10 space-y-2">
@@ -835,6 +1006,24 @@ export default function QerniumViewer({
           </TabsContent>
         )}
       </Tabs>
+
+      {/* Estilos para scrollbar personalizada */}
+      <style jsx global>{`
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: rgba(0, 0, 0, 0.2);
+          border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(139, 92, 246, 0.5);
+          border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: rgba(139, 92, 246, 0.7);
+        }
+      `}</style>
     </div>
   )
 }

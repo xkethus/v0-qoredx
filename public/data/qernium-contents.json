@@ -1,0 +1,1246 @@
+{
+  "qerniumContents": [
+    {
+      "id": "QRN-a7bF3c",
+      "content": {
+        "type": "quiz",
+        "title": "Quiz: Principios de la Mecánica Cuántica",
+        "description": "Evalúa tu conocimiento sobre los principios fundamentales de la mecánica cuántica.",
+        "questions": [
+          {
+            "id": "q1",
+            "question": "¿Cuál es el principio de incertidumbre de Heisenberg?",
+            "type": "single",
+            "options": [
+              {
+                "id": "q1-opt1",
+                "text": "No es posible conocer simultáneamente y con precisión arbitraria la posición y el momento de una partícula.",
+                "isCorrect": true
+              },
+              {
+                "id": "q1-opt2",
+                "text": "La energía total de un sistema aislado se conserva.",
+                "isCorrect": false
+              },
+              {
+                "id": "q1-opt3",
+                "text": "La materia puede comportarse como onda y como partícula.",
+                "isCorrect": false
+              },
+              {
+                "id": "q1-opt4",
+                "text": "La energía está cuantizada en niveles discretos.",
+                "isCorrect": false
+              }
+            ],
+            "points": 2
+          },
+          {
+            "id": "q2",
+            "question": "¿Qué establece la ecuación de Schrödinger?",
+            "type": "single",
+            "options": [
+              {
+                "id": "q2-opt1",
+                "text": "La conservación de la energía en sistemas cuánticos.",
+                "isCorrect": false
+              },
+              {
+                "id": "q2-opt2",
+                "text": "La evolución temporal de la función de onda de un sistema cuántico.",
+                "isCorrect": true
+              },
+              {
+                "id": "q2-opt3",
+                "text": "La relación entre masa y energía.",
+                "isCorrect": false
+              },
+              {
+                "id": "q2-opt4",
+                "text": "La cuantización de la carga eléctrica.",
+                "isCorrect": false
+              }
+            ],
+            "points": 2
+          },
+          {
+            "id": "q3",
+            "question": "Selecciona todos los principios que son fundamentales en la mecánica cuántica:",
+            "type": "multiple",
+            "options": [
+              {
+                "id": "q3-opt1",
+                "text": "Principio de superposición",
+                "isCorrect": true
+              },
+              {
+                "id": "q3-opt2",
+                "text": "Principio de exclusión de Pauli",
+                "isCorrect": true
+              },
+              {
+                "id": "q3-opt3",
+                "text": "Principio de relatividad",
+                "isCorrect": false
+              },
+              {
+                "id": "q3-opt4",
+                "text": "Principio de correspondencia",
+                "isCorrect": true
+              }
+            ],
+            "points": 3
+          },
+          {
+            "id": "q4",
+            "question": "Explica brevemente el concepto de entrelazamiento cuántico:",
+            "type": "text",
+            "options": [],
+            "points": 3
+          }
+        ],
+        "passingScore": 70
+      },
+      "skills": [
+        {
+          "id": "s1",
+          "subskillId": "1",
+          "subskillName": "Análisis de Argumentos",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 2
+        },
+        {
+          "id": "s2",
+          "subskillId": "5",
+          "subskillName": "Definición de Problemas",
+          "skillName": "Resolución de Problemas",
+          "skillColor": "pink",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "QRN-B9dE2f",
+      "content": {
+        "type": "video",
+        "title": "El Principio de Incertidumbre de Heisenberg",
+        "description": "Una explicación detallada del principio de incertidumbre y sus implicaciones.",
+        "videoUrl": "https://www.youtube.com/watch?v=TQKELOE9eY4",
+        "duration": 42,
+        "transcript": "<p>El principio de incertidumbre de Heisenberg es uno de los conceptos más fundamentales y contraintuitivos de la mecánica cuántica. Formulado por Werner Heisenberg en 1927, establece que no es posible conocer simultáneamente y con precisión arbitraria la posición y el momento (o velocidad) de una partícula.</p><p>Matemáticamente, se expresa como: ΔxΔp ≥ ħ/2, donde Δx es la incertidumbre en la posición, Δp es la incertidumbre en el momento, y ħ es la constante de Planck reducida.</p><p>Esta limitación no es resultado de imperfecciones en nuestros instrumentos de medición, sino una característica fundamental de la naturaleza a nivel cuántico. Cuanto más precisamente intentamos medir la posición de una partícula, más incierto se vuelve su momento, y viceversa.</p>"
+      },
+      "skills": [
+        {
+          "id": "s3",
+          "subskillId": "2",
+          "subskillName": "Evaluación de Evidencia",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "QRN-G4hJ7k",
+      "content": {
+        "type": "texto",
+        "title": "Ecuaciones de Mecánica Orbital",
+        "description": "Fundamentos matemáticos de la mecánica orbital y sus aplicaciones.",
+        "htmlContent": "<h2>Introducción a la Mecánica Orbital</h2><p>La mecánica orbital es la aplicación de la mecánica newtoniana para modelar el movimiento de objetos artificiales o naturales en órbita alrededor de cuerpos celestes como planetas o estrellas.</p><h3>Ecuaciones Fundamentales</h3><p>La ecuación fundamental que describe el movimiento orbital es la ley de gravitación universal de Newton:</p><p class='formula'>F = G(m₁m₂)/r²</p><p>Donde:</p><ul><li>F es la fuerza gravitacional entre dos cuerpos</li><li>G es la constante gravitacional universal</li><li>m₁ y m₂ son las masas de los dos cuerpos</li><li>r es la distancia entre los centros de masa de los cuerpos</li></ul><h3>Elementos Orbitales</h3><p>Para describir completamente una órbita, se utilizan seis parámetros conocidos como elementos orbitales:</p><ol><li>Semieje mayor (a)</li><li>Excentricidad (e)</li><li>Inclinación (i)</li><li>Longitud del nodo ascendente (Ω)</li><li>Argumento del periapsis (ω)</li><li>Anomalía verdadera (ν)</li></ol><h3>Aplicaciones Prácticas</h3><p>Estas ecuaciones son fundamentales para:</p><ul><li>Diseño de misiones espaciales</li><li>Planificación de maniobras orbitales</li><li>Predicción de trayectorias de satélites</li><li>Estudio de sistemas planetarios</li></ul>",
+        "references": [
+          {
+            "title": "Orbital Mechanics for Engineering Students",
+            "author": "Howard D. Curtis",
+            "year": 2020,
+            "publisher": "Butterworth-Heinemann"
+          },
+          {
+            "title": "Fundamentals of Astrodynamics",
+            "author": "Roger R. Bate, Donald D. Mueller, Jerry E. White",
+            "year": 1971,
+            "publisher": "Dover Publications"
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "s4",
+          "subskillId": "6",
+          "subskillName": "Pensamiento Divergente",
+          "skillName": "Creatividad",
+          "skillColor": "amber",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "QRN-L5mN8p",
+      "content": {
+        "type": "tarea",
+        "title": "Análisis de Dilemas Éticos en IA",
+        "description": "Analiza y evalúa dilemas éticos relacionados con el desarrollo y uso de la inteligencia artificial.",
+        "instructions": "<p>En esta tarea, deberás analizar un dilema ético específico relacionado con la inteligencia artificial y presentar un análisis detallado que incluya:</p><ol><li>Descripción del dilema ético</li><li>Identificación de las partes interesadas y sus perspectivas</li><li>Análisis de los principios éticos en conflicto</li><li>Evaluación de posibles soluciones o enfoques</li><li>Tu posición personal fundamentada</li></ol><p>Elige uno de los siguientes dilemas:</p><ul><li>Vehículos autónomos y decisiones en situaciones de accidente inevitable</li><li>Sistemas de vigilancia basados en IA y privacidad</li><li>Algoritmos de contratación y discriminación</li><li>Armas autónomas letales</li><li>Manipulación de comportamiento mediante IA en redes sociales</li></ul>",
+        "deliverables": [
+          {
+            "type": "document",
+            "description": "Ensayo analítico (1500-2000 palabras)",
+            "format": "PDF o DOCX",
+            "required": true
+          },
+          {
+            "type": "presentation",
+            "description": "Presentación visual de 5-7 diapositivas",
+            "format": "PPTX o PDF",
+            "required": false
+          }
+        ],
+        "dueDate": "2023-12-15T23:59:59Z",
+        "evaluationCriteria": [
+          {
+            "criterion": "Profundidad del análisis",
+            "weight": 30
+          },
+          {
+            "criterion": "Fundamentación teórica",
+            "weight": 25
+          },
+          {
+            "criterion": "Consideración de múltiples perspectivas",
+            "weight": 20
+          },
+          {
+            "criterion": "Claridad y estructura",
+            "weight": 15
+          },
+          {
+            "criterion": "Originalidad y pensamiento crítico",
+            "weight": 10
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "s5",
+          "subskillId": "1",
+          "subskillName": "Análisis de Argumentos",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 4
+        },
+        {
+          "id": "s6",
+          "subskillId": "3",
+          "subskillName": "Comunicación Escrita",
+          "skillName": "Comunicación Efectiva",
+          "skillColor": "cyan",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "QRN-Q6rS9t",
+      "content": {
+        "type": "quiz",
+        "title": "Evaluación de Algoritmos de Aprendizaje Automático",
+        "description": "Evalúa tu conocimiento sobre diferentes algoritmos de aprendizaje automático y sus aplicaciones.",
+        "questions": [
+          {
+            "id": "q1",
+            "question": "¿Cuál de los siguientes algoritmos es más adecuado para problemas de clasificación con grandes conjuntos de datos y alta dimensionalidad?",
+            "type": "single",
+            "options": [
+              {
+                "id": "q1-opt1",
+                "text": "Regresión Lineal",
+                "isCorrect": false
+              },
+              {
+                "id": "q1-opt2",
+                "text": "K-Means",
+                "isCorrect": false
+              },
+              {
+                "id": "q1-opt3",
+                "text": "SVM (Support Vector Machine)",
+                "isCorrect": true
+              },
+              {
+                "id": "q1-opt4",
+                "text": "Apriori",
+                "isCorrect": false
+              }
+            ],
+            "points": 2
+          },
+          {
+            "id": "q2",
+            "question": "Evalúa las siguientes afirmaciones sobre el algoritmo Random Forest:",
+            "type": "multiple",
+            "options": [
+              {
+                "id": "q2-opt1",
+                "text": "Es resistente al sobreajuste (overfitting)",
+                "isCorrect": true
+              },
+              {
+                "id": "q2-opt2",
+                "text": "No puede manejar valores faltantes",
+                "isCorrect": false
+              },
+              {
+                "id": "q2-opt3",
+                "text": "Combina múltiples árboles de decisión",
+                "isCorrect": true
+              },
+              {
+                "id": "q2-opt4",
+                "text": "Es un algoritmo de aprendizaje no supervisado",
+                "isCorrect": false
+              }
+            ],
+            "points": 3
+          },
+          {
+            "id": "q3",
+            "question": "¿Cuál de las siguientes métricas sería más apropiada para evaluar un algoritmo de clasificación en un conjunto de datos altamente desequilibrado?",
+            "type": "single",
+            "options": [
+              {
+                "id": "q3-opt1",
+                "text": "Precisión (Accuracy)",
+                "isCorrect": false
+              },
+              {
+                "id": "q3-opt2",
+                "text": "F1-Score",
+                "isCorrect": true
+              },
+              {
+                "id": "q3-opt3",
+                "text": "Error Cuadrático Medio",
+                "isCorrect": false
+              },
+              {
+                "id": "q3-opt4",
+                "text": "R-Cuadrado",
+                "isCorrect": false
+              }
+            ],
+            "points": 2
+          },
+          {
+            "id": "q4",
+            "question": "Evalúa críticamente las ventajas y desventajas de utilizar redes neuronales profundas en comparación con algoritmos tradicionales de machine learning.",
+            "type": "text",
+            "options": [],
+            "points": 5
+          }
+        ],
+        "passingScore": 70
+      },
+      "skills": [
+        {
+          "id": "s7",
+          "subskillId": "2",
+          "subskillName": "Evaluación de Evidencia",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "QRN-V1wX3y",
+      "content": {
+        "type": "tarea",
+        "title": "Creación de un Modelo de Simulación Cuántica",
+        "description": "Diseña y desarrolla un modelo de simulación para un sistema cuántico simple.",
+        "instructions": "<p>En esta tarea, crearás un modelo de simulación para un sistema cuántico simple utilizando herramientas de programación. El objetivo es demostrar tu comprensión de los principios cuánticos fundamentales a través de la implementación práctica.</p><h3>Requisitos:</h3><ol><li>Elige uno de los siguientes sistemas cuánticos para simular:<ul><li>Partícula en una caja unidimensional</li><li>Oscilador armónico cuántico</li><li>Barrera de potencial y efecto túnel</li><li>Sistema de dos niveles (qubit)</li></ul></li><li>Implementa la simulación utilizando Python, MATLAB, o cualquier otro lenguaje de programación adecuado</li><li>Visualiza los resultados de manera clara y comprensible</li><li>Documenta tu código y explica los principios físicos implementados</li><li>Analiza los resultados y compáralos con las predicciones teóricas</li></ol>",
+        "deliverables": [
+          {
+            "type": "code",
+            "description": "Código fuente de la simulación",
+            "format": "Archivo ZIP con todos los archivos necesarios",
+            "required": true
+          },
+          {
+            "type": "document",
+            "description": "Informe técnico (1000-1500 palabras)",
+            "format": "PDF",
+            "required": true
+          },
+          {
+            "type": "visualization",
+            "description": "Visualizaciones generadas por la simulación",
+            "format": "PNG, JPG o GIF",
+            "required": true
+          }
+        ],
+        "dueDate": "2023-12-20T23:59:59Z",
+        "evaluationCriteria": [
+          {
+            "criterion": "Precisión física del modelo",
+            "weight": 30
+          },
+          {
+            "criterion": "Calidad del código y documentación",
+            "weight": 25
+          },
+          {
+            "criterion": "Visualización y presentación de resultados",
+            "weight": 20
+          },
+          {
+            "criterion": "Análisis y discusión",
+            "weight": 15
+          },
+          {
+            "criterion": "Creatividad e innovación",
+            "weight": 10
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "s8",
+          "subskillId": "6",
+          "subskillName": "Pensamiento Divergente",
+          "skillName": "Creatividad",
+          "skillColor": "amber",
+          "level": 4
+        },
+        {
+          "id": "s9",
+          "subskillId": "5",
+          "subskillName": "Definición de Problemas",
+          "skillName": "Resolución de Problemas",
+          "skillColor": "pink",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "QRN-Z2aB4c",
+      "content": {
+        "type": "texto",
+        "title": "Conceptos Fundamentales de Relatividad Especial",
+        "description": "Una introducción a los principios básicos de la teoría de la relatividad especial de Einstein.",
+        "htmlContent": "<h2>Fundamentos de la Relatividad Especial</h2><p>La teoría de la relatividad especial, publicada por Albert Einstein en 1905, revolucionó nuestra comprensión del espacio, el tiempo y la energía. Se basa en dos postulados fundamentales:</p><ol><li><strong>Principio de relatividad:</strong> Las leyes de la física son las mismas en todos los marcos de referencia inerciales.</li><li><strong>Constancia de la velocidad de la luz:</strong> La velocidad de la luz en el vacío es constante e independiente del movimiento de la fuente o del observador.</li></ol><h3>Consecuencias Principales</h3><p>De estos postulados se derivan varias consecuencias contraintuitivas:</p><h4>Dilatación del Tiempo</h4><p>El tiempo transcurre más lentamente para un observador en movimiento. Este efecto se describe mediante la fórmula:</p><p class='formula'>Δt' = Δt/√(1-v²/c²)</p><p>Donde Δt' es el tiempo medido en el marco en movimiento, Δt es el tiempo en el marco en reposo, v es la velocidad relativa, y c es la velocidad de la luz.</p><h4>Contracción de Longitudes</h4><p>Los objetos en movimiento se contraen en la dirección del movimiento:</p><p class='formula'>L' = L·√(1-v²/c²)</p><p>Donde L' es la longitud medida en el marco en reposo, y L es la longitud propia del objeto.</p><h4>Equivalencia Masa-Energía</h4><p>Quizás la consecuencia más famosa es la equivalencia entre masa y energía, expresada en la ecuación:</p><p class='formula'>E = mc²</p><p>Esta ecuación indica que la masa puede convertirse en energía y viceversa, un principio fundamental para entender procesos como la fisión y fusión nuclear.</p>",
+        "references": [
+          {
+            "title": "Special Relativity",
+            "author": "A.P. French",
+            "year": 1968,
+            "publisher": "W.W. Norton & Company"
+          },
+          {
+            "title": "Relativity: The Special and General Theory",
+            "author": "Albert Einstein",
+            "year": 1916,
+            "publisher": "Methuen & Co Ltd"
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "s10",
+          "subskillId": "1",
+          "subskillName": "Análisis de Argumentos",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "QRN-D5eF7g",
+      "content": {
+        "type": "video",
+        "title": "La Paradoja EPR y el Entrelazamiento Cuántico",
+        "description": "Explicación detallada de la paradoja Einstein-Podolsky-Rosen y sus implicaciones para el entrelazamiento cuántico.",
+        "videoUrl": "https://www.youtube.com/watch?v=z1GCnycbMeA",
+        "duration": 48,
+        "transcript": "<p>La paradoja EPR, propuesta por Albert Einstein, Boris Podolsky y Nathan Rosen en 1935, fue un desafío conceptual a la interpretación de Copenhague de la mecánica cuántica. Einstein y sus colegas argumentaron que la mecánica cuántica debía ser incompleta debido a lo que ellos consideraban una contradicción inherente.</p><p>El argumento se basa en un experimento mental donde dos partículas interactúan y luego se separan. Según la mecánica cuántica, estas partículas quedan 'entrelazadas', lo que significa que medir una propiedad de una partícula instantáneamente determina la propiedad correspondiente de la otra, independientemente de la distancia que las separe.</p><p>Einstein llamó a este fenómeno 'acción fantasmal a distancia' (spooky action at a distance) y lo consideraba incompatible con la relatividad especial, que limita la velocidad de transmisión de información a la velocidad de la luz.</p><p>Décadas después, los experimentos de John Bell y posteriormente de Alain Aspect confirmaron que el entrelazamiento cuántico es real. Las correlaciones entre partículas entrelazadas violan las desigualdades de Bell, demostrando que no pueden explicarse mediante variables ocultas locales como Einstein había propuesto.</p><p>Hoy entendemos que el entrelazamiento no permite la transmisión de información más rápida que la luz, por lo que no contradice la relatividad especial. Sin embargo, sigue siendo uno de los aspectos más misteriosos y fundamentales de la mecánica cuántica, con aplicaciones prácticas en computación cuántica, criptografía cuántica y teleportación cuántica.</p>"
+      },
+      "skills": [
+        {
+          "id": "s11",
+          "subskillId": "2",
+          "subskillName": "Evaluación de Evidencia",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "QRN-H8iJ0k",
+      "content": {
+        "type": "tarea",
+        "title": "Aplicación de Principios de Criptografía Cuántica",
+        "description": "Diseño de protocolos de comunicación segura basados en principios cuánticos.",
+        "instructions": "<p>En esta tarea, deberás diseñar un protocolo de comunicación segura basado en los principios de la criptografía cuántica. El objetivo es crear un sistema que aproveche las propiedades cuánticas para garantizar la seguridad de la información.</p><h3>Requisitos:</h3><ol><li>Describe el fundamento teórico de tu protocolo, basándote en principios como:<ul><li>Distribución cuántica de claves (QKD)</li><li>Teorema de no clonación</li><li>Entrelazamiento cuántico</li><li>Principio de incertidumbre</li></ul></li><li>Diseña un diagrama de flujo detallado del protocolo</li><li>Identifica posibles vulnerabilidades y cómo mitigarlas</li><li>Compara tu protocolo con métodos de criptografía clásica</li><li>Discute las limitaciones prácticas de implementación</li></ol>",
+        "deliverables": [
+          {
+            "type": "document",
+            "description": "Informe técnico (2000-2500 palabras)",
+            "format": "PDF",
+            "required": true
+          },
+          {
+            "type": "diagram",
+            "description": "Diagrama de flujo del protocolo",
+            "format": "PNG o PDF",
+            "required": true
+          },
+          {
+            "type": "presentation",
+            "description": "Presentación del protocolo (10-15 diapositivas)",
+            "format": "PPTX o PDF",
+            "required": true
+          }
+        ],
+        "dueDate": "2024-01-15T23:59:59Z",
+        "evaluationCriteria": [
+          {
+            "criterion": "Solidez teórica",
+            "weight": 35
+          },
+          {
+            "criterion": "Originalidad e innovación",
+            "weight": 25
+          },
+          {
+            "criterion": "Análisis de seguridad",
+            "weight": 20
+          },
+          {
+            "criterion": "Viabilidad práctica",
+            "weight": 15
+          },
+          {
+            "criterion": "Calidad de la presentación",
+            "weight": 5
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "s12",
+          "subskillId": "5",
+          "subskillName": "Definición de Problemas",
+          "skillName": "Resolución de Problemas",
+          "skillColor": "pink",
+          "level": 4
+        },
+        {
+          "id": "s13",
+          "subskillId": "6",
+          "subskillName": "Pensamiento Divergente",
+          "skillName": "Creatividad",
+          "skillColor": "amber",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "QRN-L1mN3p",
+      "content": {
+        "type": "quiz",
+        "title": "Análisis de Algoritmos Cuánticos",
+        "description": "Evaluación sobre algoritmos cuánticos fundamentales y sus aplicaciones.",
+        "questions": [
+          {
+            "id": "q1",
+            "question": "¿Cuál es la complejidad temporal del algoritmo de Shor para la factorización de números enteros?",
+            "type": "single",
+            "options": [
+              {
+                "id": "q1-opt1",
+                "text": "O(n³)",
+                "isCorrect": false
+              },
+              {
+                "id": "q1-opt2",
+                "text": "O(2ⁿ)",
+                "isCorrect": false
+              },
+              {
+                "id": "q1-opt3",
+                "text": "O((log n)³)",
+                "isCorrect": true
+              },
+              {
+                "id": "q1-opt4",
+                "text": "O(n log n)",
+                "isCorrect": false
+              }
+            ],
+            "points": 2
+          },
+          {
+            "id": "q2",
+            "question": "¿Qué problema resuelve el algoritmo de Grover?",
+            "type": "single",
+            "options": [
+              {
+                "id": "q2-opt1",
+                "text": "Factorización de números enteros",
+                "isCorrect": false
+              },
+              {
+                "id": "q2-opt2",
+                "text": "Búsqueda en una base de datos no estructurada",
+                "isCorrect": true
+              },
+              {
+                "id": "q2-opt3",
+                "text": "Simulación de sistemas cuánticos",
+                "isCorrect": false
+              },
+              {
+                "id": "q2-opt4",
+                "text": "Optimización de rutas",
+                "isCorrect": false
+              }
+            ],
+            "points": 2
+          },
+          {
+            "id": "q3",
+            "question": "Selecciona todas las afirmaciones correctas sobre el algoritmo de Deutsch-Jozsa:",
+            "type": "multiple",
+            "options": [
+              {
+                "id": "q3-opt1",
+                "text": "Determina si una función es constante o balanceada",
+                "isCorrect": true
+              },
+              {
+                "id": "q3-opt2",
+                "text": "Requiere un solo cálculo de la función",
+                "isCorrect": true
+              },
+              {
+                "id": "q3-opt3",
+                "text": "Es un algoritmo de búsqueda",
+                "isCorrect": false
+              },
+              {
+                "id": "q3-opt4",
+                "text": "Demuestra una ventaja exponencial sobre algoritmos clásicos",
+                "isCorrect": true
+              }
+            ],
+            "points": 3
+          },
+          {
+            "id": "q4",
+            "question": "Analiza las implicaciones del algoritmo de Shor para la seguridad de los sistemas criptográficos actuales y las posibles contramedidas.",
+            "type": "text",
+            "options": [],
+            "points": 5
+          }
+        ],
+        "passingScore": 70
+      },
+      "skills": [
+        {
+          "id": "s14",
+          "subskillId": "1",
+          "subskillName": "Análisis de Argumentos",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 4
+        },
+        {
+          "id": "s15",
+          "subskillId": "5",
+          "subskillName": "Definición de Problemas",
+          "skillName": "Resolución de Problemas",
+          "skillColor": "pink",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "QRN-Q4rS6t",
+      "content": {
+        "type": "texto",
+        "title": "Teorías del Multiverso en Cosmología Cuántica",
+        "description": "Análisis comparativo de diferentes teorías de multiverso basadas en la mecánica cuántica y la cosmología.",
+        "htmlContent": "<h2>Introducción a las Teorías del Multiverso</h2><p>El concepto de multiverso sugiere la existencia de múltiples universos o realidades paralelas a la nuestra. Estas teorías han surgido de diferentes áreas de la física, principalmente de la mecánica cuántica y la cosmología, como intentos de resolver paradojas y problemas fundamentales.</p><h3>Principales Teorías del Multiverso</h3><h4>1. Multiverso de Muchos Mundos (Everett)</h4><p>Propuesta por Hugh Everett en 1957, esta interpretación de la mecánica cuántica sugiere que cada vez que ocurre un evento cuántico, el universo se divide en múltiples realidades, cada una representando un resultado posible. Según esta teoría, todas las posibilidades cuánticas se realizan en algún universo.</p><h4>2. Multiverso Inflacionario</h4><p>Basado en la teoría de la inflación cósmica, propone que nuestro universo es solo una 'burbuja' en un 'océano' de inflación eterna. Diferentes regiones del espacio-tiempo experimentan inflación y colapso a diferentes ritmos, creando 'bolsillos' de universos con posibles leyes físicas diferentes.</p><h4>3. Multiverso de Branas</h4><p>Derivado de la teoría de cuerdas, sugiere que nuestro universo tridimensional existe en una 'brana' dentro de un espacio de dimensiones superiores. Otras branas podrían contener otros universos, potencialmente con diferentes leyes físicas.</p><h4>4. Multiverso Cíclico</h4><p>Propone que nuestro universo es parte de un ciclo infinito de Big Bangs y Big Crunches, con cada ciclo representando un universo diferente con posibles variaciones en las constantes físicas.</p><h3>Evaluación Crítica</h3><p>Al evaluar estas teorías, debemos considerar:</p><ul><li><strong>Evidencia empírica:</strong> ¿Qué observaciones apoyan o contradicen cada teoría?</li><li><strong>Parsimonia:</strong> ¿Cuál es la explicación más simple que se ajusta a los datos?</li><li><strong>Falsabilidad:</strong> ¿Pueden estas teorías ser probadas o refutadas?</li><li><strong>Poder explicativo:</strong> ¿Qué problemas resuelven estas teorías?</li></ul><p>Aunque fascinantes, muchas de estas teorías permanecen en el ámbito especulativo debido a las dificultades inherentes para obtener evidencia directa de otros universos.</p>",
+        "references": [
+          {
+            "title": "The Hidden Reality: Parallel Universes and the Deep Laws of the Cosmos",
+            "author": "Brian Greene",
+            "year": 2011,
+            "publisher": "Alfred A. Knopf"
+          },
+          {
+            "title": "Many Worlds? Everett, Quantum Theory, and Reality",
+            "author": "Simon Saunders, Jonathan Barrett, Adrian Kent, David Wallace (Eds.)",
+            "year": 2010,
+            "publisher": "Oxford University Press"
+          },
+          {
+            "title": "A Brief History of the Multiverse",
+            "author": "Andrei Linde",
+            "year": 2017,
+            "publisher": "Reports on Progress in Physics"
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "s16",
+          "subskillId": "2",
+          "subskillName": "Evaluación de Evidencia",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 4
+        },
+        {
+          "id": "s17",
+          "subskillId": "1",
+          "subskillName": "Análisis de Argumentos",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "QRN-V7wX9y",
+      "content": {
+        "type": "tarea",
+        "title": "Diseño de un Protocolo de Teletransporte Cuántico",
+        "description": "Desarrollo de un protocolo teórico para el teletransporte de información cuántica.",
+        "instructions": "<p>En esta tarea, diseñarás un protocolo teórico para el teletransporte de información cuántica, basándote en los principios fundamentales de la mecánica cuántica y la teoría de la información cuántica.</p><h3>Requisitos:</h3><ol><li>Describe el fundamento teórico del teletransporte cuántico, incluyendo:<ul><li>Entrelazamiento cuántico</li><li>Mediciones cuánticas</li><li>Canales clásicos y cuánticos</li><li>Teorema de no clonación</li></ul></li><li>Diseña un protocolo detallado que incluya:<ul><li>Preparación de estados entrelazados</li><li>Procedimiento de medición</li><li>Transmisión de información clásica</li><li>Reconstrucción del estado cuántico</li></ul></li><li>Analiza las limitaciones y desafíos de tu protocolo</li><li>Discute posibles aplicaciones prácticas</li><li>Compara tu protocolo con el protocolo estándar de teletransporte cuántico</li></ol>",
+        "deliverables": [
+          {
+            "type": "document",
+            "description": "Informe técnico (2500-3000 palabras)",
+            "format": "PDF",
+            "required": true
+          },
+          {
+            "type": "diagram",
+            "description": "Diagramas del protocolo",
+            "format": "PNG o PDF",
+            "required": true
+          },
+          {
+            "type": "presentation",
+            "description": "Presentación del protocolo (15-20 diapositivas)",
+            "format": "PPTX o PDF",
+            "required": true
+          },
+          {
+            "type": "simulation",
+            "description": "Simulación computacional (opcional)",
+            "format": "Código fuente y resultados",
+            "required": false
+          }
+        ],
+        "dueDate": "2024-02-15T23:59:59Z",
+        "evaluationCriteria": [
+          {
+            "criterion": "Solidez teórica",
+            "weight": 30
+          },
+          {
+            "criterion": "Originalidad e innovación",
+            "weight": 25
+          },
+          {
+            "criterion": "Viabilidad del protocolo",
+            "weight": 20
+          },
+          {
+            "criterion": "Análisis crítico",
+            "weight": 15
+          },
+          {
+            "criterion": "Calidad de la presentación",
+            "weight": 10
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "s18",
+          "subskillId": "6",
+          "subskillName": "Pensamiento Divergente",
+          "skillName": "Creatividad",
+          "skillColor": "amber",
+          "level": 5
+        },
+        {
+          "id": "s19",
+          "subskillId": "5",
+          "subskillName": "Definición de Problemas",
+          "skillName": "Resolución de Problemas",
+          "skillColor": "pink",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "QRN-Z0aB2c",
+      "content": {
+        "type": "enlace",
+        "title": "Componentes de un Ordenador Cuántico",
+        "description": "Recursos sobre los componentes físicos y lógicos de los ordenadores cuánticos modernos.",
+        "url": "https://quantum-computing.ibm.com/composer/docs/iqx/guide/",
+        "externalPlatform": "IBM Quantum Experience",
+        "estimatedCompletionTime": 35
+      },
+      "skills": [
+        {
+          "id": "s20",
+          "subskillId": "1",
+          "subskillName": "Análisis de Argumentos",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "QRN-D3eF5g",
+      "content": {
+        "type": "video",
+        "title": "El Efecto Túnel Cuántico",
+        "description": "Explicación del fenómeno del efecto túnel en la mecánica cuántica y sus aplicaciones prácticas.",
+        "videoUrl": "https://www.youtube.com/watch?v=WPZLRtyvEqo",
+        "duration": 40,
+        "transcript": "<p>El efecto túnel cuántico es uno de los fenómenos más sorprendentes de la mecánica cuántica, que permite a las partículas atravesar barreras de potencial que, según la física clásica, serían infranqueables.</p><p>Este fenómeno se debe a la naturaleza ondulatoria de la materia a nivel cuántico. Según la ecuación de Schrödinger, la función de onda de una partícula no se anula completamente al encontrar una barrera de potencial, sino que decae exponencialmente dentro de la barrera. Si la barrera es suficientemente estrecha, existe una probabilidad no nula de que la partícula aparezca al otro lado.</p><p>Matemáticamente, la probabilidad de tunelización depende de la altura y anchura de la barrera, así como de la masa de la partícula. Partículas más ligeras, como los electrones, tienen mayor probabilidad de tunelizar que partículas más pesadas.</p><p>El efecto túnel tiene numerosas aplicaciones prácticas, como el microscopio de efecto túnel, que permite visualizar superficies a nivel atómico, o los diodos túnel utilizados en circuitos electrónicos de alta frecuencia. También es fundamental en procesos naturales como la fusión nuclear en las estrellas y ciertos tipos de radioactividad.</p>"
+      },
+      "skills": [
+        {
+          "id": "s21",
+          "subskillId": "2",
+          "subskillName": "Evaluación de Evidencia",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "QRN-H6iJ8k",
+      "content": {
+        "type": "tarea",
+        "title": "Aplicación de Métodos de Corrección de Errores Cuánticos",
+        "description": "Implementación de técnicas para mitigar los efectos de la decoherencia en sistemas cuánticos.",
+        "instructions": "<p>En esta tarea, explorarás y aplicarás métodos de corrección de errores cuánticos para mitigar los efectos de la decoherencia en sistemas cuánticos. La decoherencia es uno de los principales obstáculos para la computación cuántica práctica, y los códigos de corrección de errores son esenciales para superarla.</p><h3>Requisitos:</h3><ol><li>Investiga y describe los principales tipos de errores en sistemas cuánticos:<ul><li>Errores de bit-flip</li><li>Errores de phase-flip</li><li>Errores combinados</li><li>Decoherencia ambiental</li></ul></li><li>Implementa y analiza al menos dos de los siguientes códigos de corrección de errores:<ul><li>Código de repetición de tres qubits</li><li>Código de Shor de nueve qubits</li><li>Código de Steane de siete qubits</li><li>Códigos de superficie</li></ul></li><li>Evalúa la efectividad de los códigos implementados mediante simulaciones</li><li>Discute las limitaciones y compromisos (trade-offs) de cada método</li><li>Propón mejoras o adaptaciones para casos específicos</li></ol>",
+        "deliverables": [
+          {
+            "type": "code",
+            "description": "Implementación de los códigos de corrección de errores",
+            "format": "Python (Qiskit, Cirq o PyQuil)",
+            "required": true
+          },
+          {
+            "type": "document",
+            "description": "Informe técnico (1500-2000 palabras)",
+            "format": "PDF",
+            "required": true
+          },
+          {
+            "type": "data",
+            "description": "Resultados de las simulaciones",
+            "format": "CSV y gráficos",
+            "required": true
+          }
+        ],
+        "dueDate": "2024-01-30T23:59:59Z",
+        "evaluationCriteria": [
+          {
+            "criterion": "Comprensión teórica",
+            "weight": 25
+          },
+          {
+            "criterion": "Implementación correcta",
+            "weight": 30
+          },
+          {
+            "criterion": "Análisis de resultados",
+            "weight": 25
+          },
+          {
+            "criterion": "Propuestas de mejora",
+            "weight": 15
+          },
+          {
+            "criterion": "Claridad y estructura",
+            "weight": 5
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "s22",
+          "subskillId": "5",
+          "subskillName": "Definición de Problemas",
+          "skillName": "Resolución de Problemas",
+          "skillColor": "pink",
+          "level": 4
+        },
+        {
+          "id": "s23",
+          "subskillId": "2",
+          "subskillName": "Evaluación de Evidencia",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "QRN-L9mN1p",
+      "content": {
+        "type": "quiz",
+        "title": "Interpretaciones de la Mecánica Cuántica",
+        "description": "Evaluación sobre las diferentes interpretaciones filosóficas de la mecánica cuántica.",
+        "questions": [
+          {
+            "id": "q1",
+            "question": "¿Cuál de las siguientes interpretaciones de la mecánica cuántica fue propuesta por Niels Bohr y Werner Heisenberg?",
+            "type": "single",
+            "options": [
+              {
+                "id": "q1-opt1",
+                "text": "Interpretación de Muchos Mundos",
+                "isCorrect": false
+              },
+              {
+                "id": "q1-opt2",
+                "text": "Interpretación de Copenhague",
+                "isCorrect": true
+              },
+              {
+                "id": "q1-opt3",
+                "text": "Interpretación de De Broglie-Bohm",
+                "isCorrect": false
+              },
+              {
+                "id": "q1-opt4",
+                "text": "Interpretación de Suma de Historias",
+                "isCorrect": false
+              }
+            ],
+            "points": 2
+          },
+          {
+            "id": "q2",
+            "question": "¿Qué característica define la interpretación de Muchos Mundos de Hugh Everett?",
+            "type": "single",
+            "options": [
+              {
+                "id": "q2-opt1",
+                "text": "La función de onda nunca colapsa, sino que el universo se ramifica en múltiples realidades",
+                "isCorrect": true
+              },
+              {
+                "id": "q2-opt2",
+                "text": "Las partículas tienen posiciones y momentos definidos guiados por una onda piloto",
+                "isCorrect": false
+              },
+              {
+                "id": "q2-opt3",
+                "text": "La realidad solo existe cuando es observada",
+                "isCorrect": false
+              },
+              {
+                "id": "q2-opt4",
+                "text": "La mecánica cuántica es una teoría incompleta que será reemplazada",
+                "isCorrect": false
+              }
+            ],
+            "points": 2
+          },
+          {
+            "id": "q3",
+            "question": "Selecciona todas las afirmaciones correctas sobre la interpretación de De Broglie-Bohm:",
+            "type": "multiple",
+            "options": [
+              {
+                "id": "q3-opt1",
+                "text": "Es una teoría de variables ocultas",
+                "isCorrect": true
+              },
+              {
+                "id": "q3-opt2",
+                "text": "Mantiene el determinismo a nivel fundamental",
+                "isCorrect": true
+              },
+              {
+                "id": "q3-opt3",
+                "text": "Elimina la necesidad de la función de onda",
+                "isCorrect": false
+              },
+              {
+                "id": "q3-opt4",
+                "text": "Postula una 'onda piloto' que guía el movimiento de las partículas",
+                "isCorrect": true
+              }
+            ],
+            "points": 3
+          },
+          {
+            "id": "q4",
+            "question": "Analiza críticamente las implicaciones filosóficas de la interpretación de Copenhague y compárala con al menos una interpretación alternativa.",
+            "type": "text",
+            "options": [],
+            "points": 5
+          }
+        ],
+        "passingScore": 70
+      },
+      "skills": [
+        {
+          "id": "s24",
+          "subskillId": "1",
+          "subskillName": "Análisis de Argumentos",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 4
+        },
+        {
+          "id": "s25",
+          "subskillId": "2",
+          "subskillName": "Evaluación de Evidencia",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "purple",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "QRN-A1B2C3",
+      "content": {
+        "type": "texto",
+        "title": "Historia de la Exploración Espacial",
+        "description": "Un recorrido por los hitos más importantes en la historia de la exploración espacial humana.",
+        "htmlContent": "<h2>Historia de la Exploración Espacial</h2><p>La exploración espacial comenzó formalmente en la década de 1950 durante la Guerra Fría, cuando la competencia entre Estados Unidos y la Unión Soviética impulsó avances significativos en la tecnología de cohetes y satélites.</p><h3>Hitos Importantes</h3><ul><li><strong>4 de octubre de 1957:</strong> La Unión Soviética lanza el Sputnik 1, el primer satélite artificial en órbita terrestre.</li><li><strong>12 de abril de 1961:</strong> Yuri Gagarin se convierte en el primer ser humano en viajar al espacio a bordo de la Vostok 1.</li><li><strong>20 de julio de 1969:</strong> Neil Armstrong y Buzz Aldrin se convierten en los primeros humanos en pisar la Luna durante la misión Apollo 11.</li><li><strong>1990-presente:</strong> Lanzamiento y operación del Telescopio Espacial Hubble, que ha revolucionado nuestra comprensión del universo.</li><li><strong>1998-presente:</strong> Construcción y operación de la Estación Espacial Internacional (ISS).</li><li><strong>2004:</strong> Aterrizaje de los rovers Spirit y Opportunity en Marte.</li><li><strong>2012:</strong> Aterrizaje del rover Curiosity en Marte.</li><li><strong>2020:</strong> SpaceX se convierte en la primera empresa privada en llevar astronautas a la ISS.</li><li><strong>2021:</strong> Aterrizaje del rover Perseverance y el helicóptero Ingenuity en Marte.</li></ul><h3>La Carrera Espacial</h3><p>La carrera espacial fue un período de competencia intensa entre Estados Unidos y la Unión Soviética por lograr hitos en la exploración espacial. Esta competencia llevó a avances tecnológicos significativos y culminó con el alunizaje del Apollo 11 en 1969.</p><h3>La Era Moderna de la Exploración Espacial</h3><p>Actualmente, la exploración espacial ha entrado en una nueva era caracterizada por:</p><ul><li>Colaboración internacional en proyectos como la ISS</li><li>Participación creciente de empresas privadas como SpaceX, Blue Origin y Virgin Galactic</li><li>Planes para el retorno a la Luna y misiones tripuladas a Marte</li><li>Desarrollo de tecnologías para la exploración del espacio profundo</li></ul>",
+        "references": [
+          {
+            "title": "Línea de tiempo de la exploración espacial",
+            "author": "NASA",
+            "year": 2022,
+            "publisher": "NASA History Division",
+            "url": "https://www.nasa.gov/history"
+          }
+        ]
+      },
+      "skills": [
+        {
+          "id": "skill1",
+          "subskillId": "subskill1",
+          "subskillName": "Conocimiento histórico espacial",
+          "skillName": "Historia Científica",
+          "skillColor": "cyan",
+          "level": 3
+        },
+        {
+          "id": "skill2",
+          "subskillId": "subskill2",
+          "subskillName": "Cronología de eventos espaciales",
+          "skillName": "Análisis Temporal",
+          "skillColor": "purple",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "QRN-D4E5F6",
+      "content": {
+        "type": "video",
+        "title": "Física de los Viajes Espaciales",
+        "description": "Conceptos fundamentales de física que hacen posible los viajes espaciales.",
+        "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "duration": 42,
+        "transcript": "[00:00] Bienvenidos a esta lección sobre la física de los viajes espaciales.\n\n[00:15] Para entender cómo las naves espaciales pueden viajar por el espacio, primero debemos comprender algunas leyes fundamentales de la física.\n\n[01:30] La primera ley de Newton establece que un objeto en movimiento permanecerá en movimiento a menos que actúe sobre él una fuerza externa. En el espacio, donde hay muy poca resistencia, esto significa que una vez que una nave espacial está en movimiento, continuará moviéndose sin necesidad de propulsión constante.\n\n[05:45] La segunda ley de Newton, F = ma, nos ayuda a entender cómo la masa de una nave espacial afecta la cantidad de fuerza necesaria para cambiar su velocidad o dirección.\n\n[10:20] La tercera ley de Newton, para cada acción hay una reacción igual y opuesta, explica cómo funcionan los motores de cohetes: expulsan gases a alta velocidad en una dirección, lo que impulsa la nave en la dirección opuesta."
+      },
+      "skills": [
+        {
+          "id": "skill3",
+          "subskillId": "subskill3",
+          "subskillName": "Leyes del movimiento",
+          "skillName": "Física Mecánica",
+          "skillColor": "pink",
+          "level": 4
+        },
+        {
+          "id": "skill4",
+          "subskillId": "subskill4",
+          "subskillName": "Dinámica orbital",
+          "skillName": "Astrofísica",
+          "skillColor": "amber",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "QRN-G7H8I9",
+      "content": {
+        "type": "quiz",
+        "title": "Conceptos Básicos de Navegación Espacial",
+        "description": "Este quiz evalúa tu comprensión de los principios fundamentales de la navegación espacial y cómo se aplican en misiones reales.",
+        "questions": [
+          {
+            "id": "q1",
+            "question": "¿Qué ley de Newton explica el principio básico de propulsión de cohetes?",
+            "options": [
+              { "id": "q1a", "text": "Primera ley: Ley de inercia", "isCorrect": false },
+              { "id": "q1b", "text": "Segunda ley: F = ma", "isCorrect": false },
+              {
+                "id": "q1c",
+                "text": "Tercera ley: Para cada acción hay una reacción igual y opuesta",
+                "isCorrect": true
+              },
+              { "id": "q1d", "text": "Ley de gravitación universal", "isCorrect": false }
+            ],
+            "type": "single",
+            "points": 10
+          },
+          {
+            "id": "q2",
+            "question": "¿Cuáles de los siguientes factores afectan la trayectoria de una nave espacial? (Selecciona todos los que apliquen)",
+            "options": [
+              { "id": "q2a", "text": "Campos gravitacionales de cuerpos celestes", "isCorrect": true },
+              { "id": "q2b", "text": "Presión de radiación solar", "isCorrect": true },
+              { "id": "q2c", "text": "Temperatura del espacio exterior", "isCorrect": false },
+              { "id": "q2d", "text": "Resistencia atmosférica (en órbitas bajas)", "isCorrect": true }
+            ],
+            "type": "multiple",
+            "points": 15
+          }
+        ],
+        "passingScore": 70
+      },
+      "skills": [
+        {
+          "id": "skill5",
+          "subskillId": "subskill5",
+          "subskillName": "Navegación espacial",
+          "skillName": "Ingeniería Aeroespacial",
+          "skillColor": "cyan",
+          "level": 3
+        },
+        {
+          "id": "skill6",
+          "subskillId": "subskill6",
+          "subskillName": "Cálculo de trayectorias",
+          "skillName": "Matemáticas Aplicadas",
+          "skillColor": "purple",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "QRN-J0K1L2",
+      "content": {
+        "type": "tarea",
+        "title": "Diseño de Misión a Marte",
+        "description": "En esta tarea, diseñarás una misión de exploración a Marte aplicando los conceptos de física espacial, navegación y sistemas de soporte vital que has aprendido.",
+        "instructions": "# Diseño de Misión a Marte\n\n## Objetivo\nDiseñar una misión completa de exploración a Marte que sea técnicamente viable con la tecnología actual o de un futuro cercano.\n\n## Requisitos\n1. **Descripción general de la misión**\n   - Nombre y objetivo principal\n   - Duración estimada\n   - Tipo de misión (orbital, aterrizaje, retorno de muestras, etc.)\n\n2. **Diseño de la nave espacial**\n   - Componentes principales\n   - Sistemas de propulsión\n   - Sistemas de soporte vital (para misiones tripuladas)\n   - Instrumentos científicos",
+        "deliverables": [
+          {
+            "type": "document",
+            "description": "Plantilla de diseño de misión",
+            "format": "DOCX",
+            "required": true
+          },
+          {
+            "type": "document",
+            "description": "Datos de referencia sobre Marte",
+            "format": "XLSX",
+            "required": false
+          }
+        ],
+        "dueDate": "2025-05-15T00:00:00.000Z",
+        "evaluationCriteria": [
+          { "criterion": "Viabilidad técnica", "weight": 30 },
+          { "criterion": "Originalidad y creatividad", "weight": 20 },
+          { "criterion": "Aplicación correcta de conceptos físicos", "weight": 30 }
+        ]
+      },
+      "skills": [
+        {
+          "id": "skill7",
+          "subskillId": "subskill7",
+          "subskillName": "Diseño de misiones",
+          "skillName": "Planificación Espacial",
+          "skillColor": "amber",
+          "level": 4
+        },
+        {
+          "id": "skill8",
+          "subskillId": "subskill8",
+          "subskillName": "Resolución de problemas complejos",
+          "skillName": "Pensamiento Crítico",
+          "skillColor": "pink",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "QRN-M3N4O5",
+      "content": {
+        "type": "texto",
+        "title": "Principios de Mecánica Cuántica",
+        "description": "Introducción a los conceptos fundamentales de la mecánica cuántica y sus aplicaciones.",
+        "htmlContent": "<h2>Principios de Mecánica Cuántica</h2><p>La mecánica cuántica es una rama fundamental de la física que describe el comportamiento de la materia y la energía a escalas muy pequeñas, como átomos y partículas subatómicas.</p><h3>Conceptos Fundamentales</h3><ul><li><strong>Dualidad onda-partícula:</strong> Las partículas subatómicas pueden comportarse tanto como ondas como partículas.</li><li><strong>Principio de incertidumbre de Heisenberg:</strong> No es posible conocer simultáneamente y con precisión arbitraria la posición y el momento de una partícula.</li><li><strong>Superposición cuántica:</strong> Las partículas pueden existir en múltiples estados o posiciones simultáneamente hasta que son observadas.</li><li><strong>Entrelazamiento cuántico:</strong> Dos o más partículas pueden estar correlacionadas de tal manera que el estado cuántico de cada partícula no puede describirse independientemente de las otras.</li></ul>"
+      },
+      "skills": [
+        {
+          "id": "skill9",
+          "subskillId": "subskill9",
+          "subskillName": "Comprensión de principios cuánticos",
+          "skillName": "Física Cuántica",
+          "skillColor": "purple",
+          "level": 3
+        },
+        {
+          "id": "skill10",
+          "subskillId": "subskill10",
+          "subskillName": "Interpretación de fenómenos cuánticos",
+          "skillName": "Análisis Científico",
+          "skillColor": "blue",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "QRN-P6Q7R8",
+      "content": {
+        "type": "texto",
+        "title": "Algoritmos Cuánticos Básicos",
+        "description": "Estudio de los algoritmos cuánticos fundamentales y sus ventajas sobre los algoritmos clásicos.",
+        "htmlContent": "<h2>Algoritmos Cuánticos Básicos</h2><p>Los algoritmos cuánticos aprovechan las propiedades únicas de la mecánica cuántica para resolver ciertos problemas más eficientemente que los algoritmos clásicos.</p><h3>Algoritmos Fundamentales</h3><ul><li><strong>Algoritmo de Deutsch-Jozsa:</strong> Determina si una función es constante o balanceada con una sola evaluación.</li><li><strong>Algoritmo de Grover:</strong> Busca en una base de datos no estructurada con una complejidad de O(√N), en comparación con O(N) en algoritmos clásicos.</li><li><strong>Algoritmo de Shor:</strong> Factoriza números enteros en tiempo polinómico, lo que podría comprometer muchos sistemas criptográficos actuales.</li><li><strong>Algoritmo de estimación de fase cuántica:</strong> Estima los eigenvalores de un operador unitario, fundamental para muchos otros algoritmos.</li></ul>"
+      },
+      "skills": [
+        {
+          "id": "skill11",
+          "subskillId": "subskill11",
+          "subskillName": "Análisis de algoritmos",
+          "skillName": "Computación Cuántica",
+          "skillColor": "cyan",
+          "level": 4
+        },
+        {
+          "id": "skill12",
+          "subskillId": "subskill12",
+          "subskillName": "Complejidad computacional",
+          "skillName": "Teoría de la Computación",
+          "skillColor": "green",
+          "level": 3
+        }
+      ]
+    }
+  ]
+}

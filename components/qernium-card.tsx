@@ -17,43 +17,35 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import Link from "next/link"
 import Image from "next/image"
 
-// Definir los tipos de contenido posibles
-export type ContentTypeQernium = "texto" | "video" | "enlace" | "tarea" | "quiz"
-
-// Actualizar la interfaz para incluir el tipo de contenido
 interface QerniumCardProps {
-  qernium: {
-    id: string | number
-    title: string
-    description: string
-    bloomLevel: string
-    actionVerb: string
-    status: "published" | "draft"
-    estimatedTime: number
-    qlusters: string[]
-    color: "purple" | "cyan" | "pink" | "amber"
-    coverImage?: string | null
-    contentType: ContentTypeQernium // Tipo de contenido
-  }
+  qernium: any // Cambiado a any para mayor flexibilidad
 }
 
 export function QerniumCard({ qernium }: QerniumCardProps) {
+  // Valores por defecto para propiedades que podrían no existir
+  const qerniumColor = qernium.color || "purple"
+  const qerniumContentType = qernium.contentType || "texto"
+  const qerniumBloomLevel = qernium.bloomLevel || "understand"
+  const qerniumStatus = qernium.status || "draft"
+  const qerniumQlusters = qernium.qlusters || []
+  const qerniumSkills = qernium.skills || []
+
   let borderColor = "border-purple-900/50"
   let shadowColor = "shadow-[0_0_15px_rgba(139,92,246,0.1)]"
   let textColor = "text-purple-300"
   let bgHoverColor = "hover:bg-purple-900/20"
 
-  if (qernium.color === "cyan") {
+  if (qerniumColor === "cyan") {
     borderColor = "border-cyan-900/50"
     shadowColor = "shadow-[0_0_15px_rgba(34,211,238,0.1)]"
     textColor = "text-cyan-300"
     bgHoverColor = "hover:bg-cyan-900/20"
-  } else if (qernium.color === "pink") {
+  } else if (qerniumColor === "pink") {
     borderColor = "border-pink-900/50"
     shadowColor = "shadow-[0_0_15px_rgba(236,72,153,0.1)]"
     textColor = "text-pink-300"
     bgHoverColor = "hover:bg-pink-900/20"
-  } else if (qernium.color === "amber") {
+  } else if (qerniumColor === "amber") {
     borderColor = "border-amber-900/50"
     shadowColor = "shadow-[0_0_15px_rgba(251,191,36,0.1)]"
     textColor = "text-amber-300"
@@ -101,7 +93,7 @@ export function QerniumCard({ qernium }: QerniumCardProps) {
   }
 
   // Función para obtener el color y el icono según el tipo de contenido
-  const getContentTypeInfo = (type: ContentTypeQernium) => {
+  const getContentTypeInfo = (type: string) => {
     switch (type) {
       case "texto":
         return {
@@ -138,15 +130,15 @@ export function QerniumCard({ qernium }: QerniumCardProps) {
 
   // Imagen de portada predeterminada según el color y nivel de Bloom
   const defaultCoverImage =
-    qernium.color === "cyan"
+    qerniumColor === "cyan"
       ? "/abstract-color-run.png"
-      : qernium.color === "pink"
+      : qerniumColor === "pink"
         ? "/abstract-em.png"
-        : qernium.color === "amber"
+        : qerniumColor === "amber"
           ? "/abstract-dl.png"
           : "/abstract-geometric-pattern.png"
 
-  const contentTypeInfo = getContentTypeInfo(qernium.contentType)
+  const contentTypeInfo = getContentTypeInfo(qerniumContentType)
 
   return (
     <Card className={`${borderColor} bg-black/50 backdrop-blur-sm ${shadowColor} overflow-hidden`}>
@@ -154,7 +146,7 @@ export function QerniumCard({ qernium }: QerniumCardProps) {
       <div className="relative w-full h-32">
         <Image
           src={qernium.coverImage || defaultCoverImage}
-          alt={qernium.title}
+          alt={qernium.title || "Qernium"}
           fill
           className="object-cover"
           priority
@@ -165,7 +157,7 @@ export function QerniumCard({ qernium }: QerniumCardProps) {
         <div className="absolute top-2 left-2">
           <span className={`px-2 py-0.5 text-xs rounded-full border ${contentTypeInfo.color} flex items-center`}>
             {contentTypeInfo.icon}
-            {qernium.contentType.charAt(0).toUpperCase() + qernium.contentType.slice(1)}
+            {qerniumContentType.charAt(0).toUpperCase() + qerniumContentType.slice(1)}
           </span>
         </div>
 
@@ -201,8 +193,8 @@ export function QerniumCard({ qernium }: QerniumCardProps) {
       </div>
 
       <CardHeader className="pb-2">
-        <CardTitle className={`text-xl ${textColor}`}>{qernium.title}</CardTitle>
-        <CardDescription className="line-clamp-2">{qernium.description}</CardDescription>
+        <CardTitle className={`text-xl ${textColor}`}>{qernium.title || "Sin título"}</CardTitle>
+        <CardDescription className="line-clamp-2">{qernium.description || "Sin descripción"}</CardDescription>
       </CardHeader>
 
       <CardContent>
@@ -213,7 +205,7 @@ export function QerniumCard({ qernium }: QerniumCardProps) {
                 <Brain className={`h-4 w-4 ${textColor}`} />
                 <span className="text-sm">Nivel Bloom:</span>
               </div>
-              <Badge className={getBloomLevelColor(qernium.bloomLevel)}>{getBloomLevelName(qernium.bloomLevel)}</Badge>
+              <Badge className={getBloomLevelColor(qerniumBloomLevel)}>{getBloomLevelName(qerniumBloomLevel)}</Badge>
             </div>
 
             <div className="flex justify-between items-center">
@@ -221,7 +213,7 @@ export function QerniumCard({ qernium }: QerniumCardProps) {
                 <Zap className={`h-4 w-4 ${textColor}`} />
                 <span className="text-sm">Verbo de acción:</span>
               </div>
-              <span className="text-sm text-muted-foreground">{qernium.actionVerb}</span>
+              <span className="text-sm text-muted-foreground">{qernium.actionVerb || "No definido"}</span>
             </div>
 
             <div className="flex justify-between items-center">
@@ -230,7 +222,7 @@ export function QerniumCard({ qernium }: QerniumCardProps) {
                 <span className="text-sm">Qlusters:</span>
               </div>
               <span className="text-sm text-muted-foreground">
-                {qernium.qlusters.length > 0 ? qernium.qlusters.length : "Ninguno"}
+                {qerniumQlusters.length > 0 ? qerniumQlusters.length : "Ninguno"}
               </span>
             </div>
 
@@ -253,18 +245,18 @@ export function QerniumCard({ qernium }: QerniumCardProps) {
                 </svg>
                 <span className="text-sm">Tiempo estimado:</span>
               </div>
-              <span className="text-sm text-muted-foreground">{qernium.estimatedTime} min</span>
+              <span className="text-sm text-muted-foreground">{qernium.estimatedTime || 0} min</span>
             </div>
           </div>
 
           <div className="flex justify-between items-center">
             <div>
-              {qernium.status === "published" && (
+              {qerniumStatus === "published" && (
                 <span className="px-2 py-0.5 text-xs rounded-full bg-green-950/50 text-green-300 border border-green-900/50">
                   Publicado
                 </span>
               )}
-              {qernium.status === "draft" && (
+              {qerniumStatus === "draft" && (
                 <span className="px-2 py-0.5 text-xs rounded-full bg-gray-800/50 text-gray-300 border border-gray-700/50">
                   Borrador
                 </span>
@@ -275,13 +267,13 @@ export function QerniumCard({ qernium }: QerniumCardProps) {
                 <Button
                   size="sm"
                   variant="outline"
-                  className={`border-${qernium.color}-900/50 text-${qernium.color}-300 hover:bg-${qernium.color}-900/20`}
+                  className="border-purple-900/50 text-purple-300 hover:bg-purple-900/20"
                 >
                   <Eye className="h-4 w-4" />
                 </Button>
               </Link>
               <Link href={`/dashboard/qerniums/${qernium.id}`}>
-                <Button size="sm" className={`bg-${qernium.color}-600 hover:bg-${qernium.color}-700 text-white`}>
+                <Button size="sm" className="bg-purple-600 hover:bg-purple-700 text-white">
                   Gestionar
                 </Button>
               </Link>
